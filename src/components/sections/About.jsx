@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { Code2, Cpu, Globe, Users } from 'lucide-react'
+import coverImg from '../../assets/cover.jpg'
 import './About.css'
 
 const stats = [
@@ -18,26 +19,38 @@ export default function About() {
 
   return (
     <section className="section about grid-bg" id="about" ref={ref}>
-      <div className="container">
+      {/* Background cover image blended smoothly into the dark theme */}
+      <div className="about__bg" aria-hidden="true">
+        <img src={coverImg} alt="" className="about__bg-img" />
+        <div className="about__bg-overlay" />
+      </div>
 
-        {/* Heading — left-aligned, same as Skills section */}
-        <motion.div initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp} transition={{ duration: 0.6 }}>
-          <p className="section-label">About Me</p>
-          <h2 className="section-title">Crafting <span className="gradient-text">Digital</span> Experiences</h2>
-          <p className="section-subtitle">Passionate about turning data into insights and building intelligent systems.</p>
-        </motion.div>
+      <div className="container about__container">
+        <div className="about__top-grid">
+          <div className="about__visual-spacer" aria-hidden="true" />
 
-        {/* Bio paragraphs */}
-        <motion.div className="about__bio-block" initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp} transition={{ delay: 0.15 }}>
-          <p className="about__bio">
-            I'm <strong style={{ color: 'var(--text-primary)' }}>Harsha Waduthanthri</strong>, a passionate, enthusiastic, and dedicated Data Science graduate from{' '}
-            <strong style={{ color: 'var(--accent-cyan)' }}>SLIIT, Malabe</strong> (Class of 2026). I have a keen interest in data analysis, machine learning, and data engineering.
-          </p>
-          <p className="about__bio">
-            I've built ML prediction models, BI data warehouse solutions, and data-driven applications, gaining hands-on
-            experience as an <strong style={{ color: 'var(--accent-green)' }}>AI &amp; Backend Development Intern at SparQ Corporate</strong>, working with Spring Boot microservices and PostgreSQL.
-          </p>
-        </motion.div>
+          <div className="about__text-col">
+            {/* Heading */}
+            <motion.div initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp} transition={{ duration: 0.6 }}>
+              <p className="section-label">About Me</p>
+              <h2 className="section-title">Crafting <span className="gradient-text">Digital</span> Experiences</h2>
+              <p className="section-subtitle about__subtitle">Passionate about turning data into insights and building intelligent systems.</p>
+            </motion.div>
+
+            {/* Bio paragraphs */}
+            <motion.div className="about__bio-block" initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp} transition={{ delay: 0.15 }}>
+              <p className="about__bio">
+                I'm <strong style={{ color: 'var(--text-primary)' }}>Harsha Waduthanthri</strong>, a passionate, enthusiastic, and dedicated Data Science graduate from{' '}
+                <strong style={{ color: 'var(--accent-cyan)' }}>SLIIT, Malabe</strong> (Class of 2026), with a strong focus on data analysis, machine learning, data engineering, and business intelligence.
+              </p>
+              <p className="about__bio">
+                I have built ML prediction models, end-to-end BI data warehouse solutions, and data-driven applications, gaining hands-on industry experience as an{' '}
+                <strong style={{ color: 'var(--accent-cyan)' }}>IT Intern at E. B. Creasy &amp; Co. PLC</strong> working with SAP ERP, SSIS ETL pipelines, SQL Server data warehousing, Salesforce data integration, and Microsoft Power Platform, as well as an{' '}
+                <strong style={{ color: 'var(--accent-green)' }}>AI &amp; Backend Development Intern at SparQ Corporate</strong> building Spring Boot microservices, PostgreSQL backends, and AI-powered workflows.
+              </p>
+            </motion.div>
+          </div>
+        </div>
 
         {/* Stats */}
         <motion.div className="about__stats" initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp} transition={{ delay: 0.25 }}>
