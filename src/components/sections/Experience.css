@@ -1,4 +1,5 @@
 .experience { background: var(--bg-primary); }
+.education { background: var(--bg-primary); }
 
 .timeline {
   position: relative;
@@ -29,7 +30,7 @@
 .timeline__item--left .timeline__connector { grid-column: 2; }
 .timeline__item--left .timeline__meta { justify-content: flex-end; }
 .timeline__item--left .timeline__tags { justify-content: flex-end; }
-.timeline__item--left .timeline__desc { text-align: right; }
+.timeline__item--left .timeline__desc { text-align: justify; }
 .timeline__item--left .timeline__subjects { text-align: left; }
 .timeline__item--left::after { content: ''; grid-column: 3; }
 

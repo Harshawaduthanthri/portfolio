@@ -72,7 +72,7 @@ export default function Hero() {
           </div>
 
           <p className="hero__description">
-            Passionate Data Science graduate (awaiting final results) from SLIIT, with a keen interest in machine learning,
+            Passionate Data Science graduate (Class of 2026) from SLIIT, with a keen interest in machine learning,
             data analysis, and data engineering. Eager to apply data-driven solutions to real-world challenges.
           </p>
 

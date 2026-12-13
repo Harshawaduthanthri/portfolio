@@ -31,7 +31,7 @@ export default function About() {
         <motion.div className="about__bio-block" initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp} transition={{ delay: 0.15 }}>
           <p className="about__bio">
             I'm <strong style={{ color: 'var(--text-primary)' }}>Harsha Waduthanthri</strong>, a passionate, enthusiastic, and dedicated Data Science graduate from{' '}
-            <strong style={{ color: 'var(--accent-cyan)' }}>SLIIT, Malabe</strong>, currently awaiting final results. I have a keen interest in data analysis, machine learning, and data engineering.
+            <strong style={{ color: 'var(--accent-cyan)' }}>SLIIT, Malabe</strong> (Class of 2026). I have a keen interest in data analysis, machine learning, and data engineering.
           </p>
           <p className="about__bio">
             I've built ML prediction models, BI data warehouse solutions, and data-driven applications, gaining hands-on
