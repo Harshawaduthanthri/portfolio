@@ -42,11 +42,13 @@ export default function Hero() {
         <div className="hero__gradient-overlay" />
       </div>
 
-      {/* Left-side full-height graduation cover; masks live canvas behind the image */}
+      {/* Left-side framed graduation cover; masks live HeroCanvas behind the image */}
       <div className="hero__bg" aria-hidden="true">
         <div className="hero__bg-backdrop" />
-        <img src={gradImg} alt="" className="hero__bg-img" />
-        <div className="hero__bg-overlay" />
+        <div className="hero__photo-frame">
+          <img src={gradImg} alt="" className="hero__photo" />
+          <div className="hero__photo-vignette" />
+        </div>
       </div>
 
       <div className="container hero__content">
