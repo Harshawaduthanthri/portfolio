@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { HeroCanvas } from '../canvas/HeroCanvas'
 import { ArrowDown, Download, Mail } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '../icons/SocialIcons'
-import photo from '../../../photo.png'
+import gradImg from '../../assets/grad.jpg'
 import './Hero.css'
 
 const roles = [
@@ -42,16 +42,15 @@ export default function Hero() {
         <div className="hero__gradient-overlay" />
       </div>
 
-      <div className="container hero__content">
+      {/* Left-side full-height graduation cover; masks live canvas behind the image */}
+      <div className="hero__bg" aria-hidden="true">
+        <div className="hero__bg-backdrop" />
+        <img src={gradImg} alt="" className="hero__bg-img" />
+        <div className="hero__bg-overlay" />
+      </div>
 
-        {/* ── Left: profile photo ── */}
-        <div className="hero__photo-col">
-          <div className="hero__photo-frame">
-            <div className="hero__photo-ring hero__photo-ring--1" />
-            <div className="hero__photo-ring hero__photo-ring--2" />
-            <img src={photo} alt="Harsha Waduthanthri" className="hero__photo" />
-          </div>
-        </div>
+      <div className="container hero__content">
+        <div className="hero__visual-spacer" aria-hidden="true" />
 
         {/* ── Right: text content ── */}
         <div className="hero__text-col">

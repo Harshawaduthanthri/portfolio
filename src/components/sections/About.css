@@ -3,7 +3,7 @@
   overflow: hidden;
 }
 
-/* Full-bleed background cover anchored left, blended into the dark portfolio palette */
+/* Full-bleed background cover anchored right, blended into the dark portfolio palette */
 .about__bg {
   position: absolute;
   inset: 0;
@@ -14,7 +14,7 @@
 .about__bg-img {
   position: absolute;
   top: 0;
-  left: 0;
+  right: 0;
   width: 52%;
   max-width: 740px;
   height: 100%;
@@ -23,11 +23,11 @@
   opacity: 0.78;
   filter: saturate(0.95) contrast(1.04);
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, black 14%, black 65%, transparent 100%),
+    linear-gradient(to left, transparent 0%, black 14%, black 65%, transparent 100%),
     linear-gradient(to bottom, transparent 0%, black 10%, black 78%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent 0%, black 14%, black 65%, transparent 100%),
+    linear-gradient(to left, transparent 0%, black 14%, black 65%, transparent 100%),
     linear-gradient(to bottom, transparent 0%, black 10%, black 78%, transparent 100%);
   mask-composite: intersect;
 }
@@ -37,7 +37,7 @@
   inset: 0;
   background:
     linear-gradient(
-      90deg,
+      270deg,
       rgba(5, 8, 22, 0.22) 0%,
       rgba(5, 8, 22, 0.45) 36%,
       rgba(5, 8, 22, 0.92) 54%,
@@ -59,7 +59,7 @@
 
 .about__top-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: 1.1fr 0.9fr;
   gap: 48px;
   align-items: center;
 }

@@ -4,6 +4,7 @@
   display: flex;
   align-items: center;
   overflow: hidden;
+  background: var(--bg-primary);
 }
 
 .hero__canvas-wrapper {
@@ -16,11 +17,72 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 60% at 20% 60%, rgba(0, 212, 255, 0.07) 0%, transparent 60%),
     radial-gradient(ellipse 60% 50% at 80% 30%, rgba(0, 255, 136, 0.06) 0%, transparent 60%),
     radial-gradient(ellipse 50% 40% at 50% 100%, rgba(5, 8, 22, 0.9) 0%, transparent 60%),
     linear-gradient(to bottom, rgba(5, 8, 22, 0.1) 0%, rgba(5, 8, 22, 0.7) 100%);
   z-index: 1;
+}
+
+/* ── Left-side full-height cover image (same layout pattern as About cover) ── */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Blocks live HeroCanvas behind the left portrait while keeping it live on the right */
+.hero__bg-backdrop {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--bg-primary) 0%,
+    var(--bg-primary) 42%,
+    rgba(5, 8, 22, 0.7) 52%,
+    transparent 64%
+  );
+}
+
+.hero__bg-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 52%;
+  max-width: 740px;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  opacity: 0.78;
+  filter: saturate(0.92) contrast(1.04);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 12%, black 65%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 8%, black 80%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 12%, black 65%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 8%, black 80%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.hero__bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 8, 22, 0.2) 0%,
+      rgba(5, 8, 22, 0.35) 36%,
+      rgba(5, 8, 22, 0.85) 52%,
+      transparent 66%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 8, 22, 0.45) 0%,
+      transparent 16%,
+      transparent 76%,
+      var(--bg-primary) 100%
+    );
 }
 
 .hero__content {
@@ -28,64 +90,18 @@
   z-index: 2;
   padding-top: 100px;
   padding-bottom: 60px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 48px;
   align-items: center;
-  gap: 64px;
 }
 
-/* ── Photo column ── */
-.hero__photo-col {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: fade-in 1s ease both;
-}
-
-.hero__photo-frame {
-  position: relative;
-  width: 300px;
-  height: 300px;
-}
-
-.hero__photo-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.hero__photo-ring--1 {
-  border: 2px solid rgba(0, 212, 255, 0.35);
-  animation: spin-slow 12s linear infinite;
-}
-
-.hero__photo-ring--2 {
-  inset: -10px;
-  border: 1px dashed rgba(0, 255, 136, 0.25);
-  animation: spin-slow 20s linear infinite reverse;
-}
-
-.hero__photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid rgba(0, 212, 255, 0.5);
-  box-shadow:
-    0 0 40px rgba(0, 212, 255, 0.25),
-    0 0 80px rgba(0, 212, 255, 0.1);
-  display: block;
-}
-
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+.hero__visual-spacer {
+  min-height: 460px;
 }
 
 /* ── Text column ── */
 .hero__text-col {
-  flex: 1;
   min-width: 0;
 }
 
@@ -220,21 +236,40 @@
   animation: float 2.5s ease-in-out infinite;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
+  .hero__bg-backdrop {
+    background: rgba(5, 8, 22, 0.65);
+  }
+  .hero__bg-img {
+    width: 100%;
+    max-width: none;
+    opacity: 0.32;
+    object-position: center top;
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 75%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 0%, black 75%, transparent 100%);
+  }
+  .hero__bg-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(5, 8, 22, 0.55) 0%,
+      rgba(5, 8, 22, 0.72) 55%,
+      var(--bg-primary) 100%
+    );
+  }
   .hero__content {
-    flex-direction: column;
-    gap: 40px;
+    grid-template-columns: 1fr;
+    gap: 0;
     text-align: center;
-    align-items: center;
   }
-  .hero__photo-frame {
-    width: 220px;
-    height: 220px;
+  .hero__visual-spacer {
+    display: none;
   }
-  .hero__badge, .hero__cta, .hero__socials {
+  .hero__badge, .hero__role, .hero__cta, .hero__socials {
     justify-content: center;
   }
-  .hero__description { max-width: 100%; }
+  .hero__description {
+    max-width: 100%;
+  }
 }
 
 @media (max-width: 600px) {

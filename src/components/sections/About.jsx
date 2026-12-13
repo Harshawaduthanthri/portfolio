@@ -27,8 +27,6 @@ export default function About() {
 
       <div className="container about__container">
         <div className="about__top-grid">
-          <div className="about__visual-spacer" aria-hidden="true" />
-
           <div className="about__text-col">
             {/* Heading */}
             <motion.div initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp} transition={{ duration: 0.6 }}>
@@ -50,6 +48,8 @@ export default function About() {
               </p>
             </motion.div>
           </div>
+
+          <div className="about__visual-spacer" aria-hidden="true" />
         </div>
 
         {/* Stats */}
